@@ -4,9 +4,9 @@ class Sensor(ABC):
     @abstractmethod
     def get_reading(self):
         pass
-    my_sensor = Sensor()
+
     @abstractmethod
-    def describe(self):
+    def result(self):
         pass
 
 class PHSensor(Sensor):
@@ -24,7 +24,7 @@ class PHSensor(Sensor):
         else:
             return "Acidic"
 
-    def describe(self):
+    def result(self):
         return f"[pH Sensor] Reading: {self.get_reading()} pH ({self.get_ph_type()})"
 
 class TempSensor(Sensor):
@@ -34,13 +34,13 @@ class TempSensor(Sensor):
     def get_reading(self):
         return self.celcius
 
-    def describe(self):
+    def result(self):
         return f"[Temperature Sensor] Reading: {self.get_reading()}°C"
 
-my_sensors = [PHSensor(ph=1), TempSensor(celcius=24.5)]
+my_sensors = [PHSensor(ph = 7.2), TempSensor(celcius = 24.5)]
 print("--- Lab Inventory System ---")
 
 for sensor in my_sensors:
-    print(sensor.describe())
+    print(sensor.result())
 
 #7.2 is basic because anything that is higher or lower than 7 is basic or acidic respecitvely
